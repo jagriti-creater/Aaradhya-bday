@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happinest bday aaradhyuu  ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;color:white;}
+video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.15);z-index:-1;}
+.app{width:100%;max-width:420px;height:96vh;background:rgba(15,15,25,.55);backdrop-filter:blur(30px);border-radius:35px;box-shadow:0 0 80px rgba(255,90,150,.7),inset 0 0 30px rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+section{width:100%;height:100%;padding:35px;display:none;flex-direction:column;justify-content:center;align-items:center;animation:fade .8s ease;}
+section.active{display:flex}
+h2{font-size:32px;font-weight:700;background:linear-gradient(45deg,#ff5fa2,#ffd700,#fff);-webkit-background-clip:text;color:transparent;text-shadow:0 0 25px rgba(255,95,162,.8);margin-bottom:15px;}
+p{font-size:18px;line-height:1.7;max-width:320px;color:#eee;}
+button{margin-top:28px;padding:15px 36px;border:none;border-radius:18px;background:linear-gradient(45deg,#ff5fa2,#ff006e);color:white;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 0 25px rgba(255,95,162,.8);}
+button:hover{transform:scale(1.07);}
+.back{background:rgba(255,255,255,.15);box-shadow:none;}
+img{width:92%;height:72vh;object-fit:cover;border-radius:30px;box-shadow:0 0 40px rgba(255,255,255,.4),0 0 90px rgba(255,95,162,.6);animation:zoom 1s ease;}
+.love{font-size:42px;font-weight:800;background:linear-gradient(45deg,#ff5fa2,#ffd700,#fff);-webkit-background-clip:text;color:transparent;text-shadow:0 0 35px rgba(255,95,162,1);animation:pulse 1s infinite alternate;}
+.heart{position:fixed;font-size:24px;animation:float 6s linear infinite;filter:drop-shadow(0 0 10px #ff5fa2);}
+@keyframes float{0%{bottom:-20px;opacity:0}50%{opacity:1}100%{bottom:120%;opacity:0}}
+.firework{position:fixed;width:6px;height:6px;border-radius:50%;animation:boom 1.2s ease-out forwards;}
+@keyframes boom{from{transform:scale(1);opacity:1}to{transform:scale(10);opacity:0}}
+@keyframes fade{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes zoom{from{transform:scale(.9)}to{transform:scale(1)}}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.2)}}
+</style>
+</head>
+<body>
+
+<video id="bgVideo" autoplay loop playsinline>
+ <source src="bg.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="app">
+
+<section id="s1" class="active">
+<h2>Hey panditain</h2>
+<button onclick="next('s2')">Next ➤</button>
+</section>
+
+<section id="s2">
+<h2> Happiest birthday chhootaaaaaa pandittttt🫶✨</h2>
+<button onclick="next('s3')">Next ➤</button>
+</section>
+
+<section id="s3">
+<h2>
+
+
+*dear chhota pandit*<h2>
+
+<h3>Wishing you a happy birthday as awesome as you are💗
+God bless you with lots of love, care, happiness and success also...
+May you be the most happy in this year😚😊
+
+Nothing makes me happier than seeing you happy 💖
+
+You're growing so fast, but you'll always be precious for me,
+same as a diamond for a goldsmith😚
+
+Thank you for coming into my life, babu 😘
+and staying with me at my best and worst...💗
+You are not just special, you are irreplaceable for me✨
+May your life always be filled with smiles, peace, and beautiful moments🌸
+
+Again a very very Happy Birthday 🎁🎂
+
+~JAGRITI🎀 ❤️</h3>
+<button onclick="goPhotos()"> Pics📸</button>
+<button class="back" onclick="next('s2')">Back 🔙</button>
+</section>
+
+<section id="s4">
+<img id="photo" src="p1.jpg">
+<button class="back" onclick="backFromPhotos()">Back 🔙</button>
+<audio id="music" src="music.mp3" loop></audio>
+</section>
+
+<section id="s5">
+<h2 class="love">❤️ love you panditain ❤️</h2>
+</section>
+
+</div>
+
+<script>
+let photos=["aradhya1.jpg","aradhya2.jpg",];
+let i=0,slide;
+
+let video=document.getElementById("bgVideo");
+let music=document.getElementById("music");
+let s5=document.getElementById("s5");
+let s4=document.getElementById("s4");
+
+function next(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ // ALWAYS VIDEO SOUND ON
+ video.muted=false; 
+ video.play();
+ music.pause(); music.currentTime=0;
+}
+
+function goPhotos(){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ s4.classList.add("active");
+
+ video.muted=true; // mute video during photos
+ music.play(); // play photos song
+
+ i=0;photo.src=photos[i];
+ slide=setInterval(()=>{
+  i++;
+  if(i>=photos.length){ // auto propose after last photo
+    clearInterval(slide);
+    music.pause();
+    showPropose();
+    return;
+  }
+  photo.src=photos[i];
+ },3000);
+
+ hearts();
+}
+
+function backFromPhotos(){
+ clearInterval(slide);
+ music.pause(); music.currentTime=0;
+ video.muted=false; // video sound back ON
+ video.play();
+ next('s3');
+}
+
+function showPropose(){
+ s5.classList.add("active");
+ video.muted=false; // video sound ON again
+ video.play();
+ fireworks();
+ hearts();
+}
+
+function hearts(){
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"%";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ },350);
+}
+
+function fireworks(){
+ setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="firework";
+  f.style.left=Math.random()*100+"%";
+  f.style.top=Math.random()*100+"%";
+  f.style.background=`hsl(${Math.random()*360},100%,65%)`;
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1200);
+ },250);
+}
+</script>
+
+</body>
+</html>
